@@ -51,7 +51,7 @@ public class UrlServiceImpl implements UrlService {
     public String get(String alias) {
         UrlEntity entity = repository.findByAlias(alias);
         if (entity == null) {
-            return null;
+            throw new IllegalArgumentException("Alias not found");
         }
         return entity.getFullUrl();
     }
@@ -60,7 +60,7 @@ public class UrlServiceImpl implements UrlService {
     public boolean delete(String alias) {
         UrlEntity entity = repository.findByAlias(alias);
         if (entity == null) {
-            return false;
+            throw new IllegalArgumentException("Alias not found");
         }
         repository.delete(entity);
         return true;

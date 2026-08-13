@@ -8,7 +8,7 @@ import com.example.urlshortener.web.model.ShortenRequest;
 
 
 @RestController
-@RequestMapping
+@RequestMapping("/api")
 public class UrlController {
     private final UrlServiceImpl service;
 

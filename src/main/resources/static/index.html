@@ -17,7 +17,7 @@
         const fullUrl = document.getElementById('url').value;
         const customAlias = document.getElementById('alias').value;
 
-        const response = await fetch('/shorten', {
+        const response = await fetch('/api/shorten', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ fullUrl, customAlias })
@@ -36,7 +36,7 @@
     });
 
     document.getElementById('listBtn').addEventListener('click', async () => {
-        const response = await fetch('/urls');
+        const response = await fetch('/api/urls');
         const urls = await response.json();
         let text = '';
         urls.forEach(url => {

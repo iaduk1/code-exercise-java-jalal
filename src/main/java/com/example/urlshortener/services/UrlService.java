@@ -16,5 +16,5 @@ public interface UrlService {
 
     Map<String, String> shorten(String fullUrl, String customAlias);
 
-    String get(String shortCode);
+    String get(String alias);
 }
